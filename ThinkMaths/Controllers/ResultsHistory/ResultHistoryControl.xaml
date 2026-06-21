@@ -1,0 +1,69 @@
+﻿<UserControl x:Class="ThinkMaths.Controllers.ResultHistoryControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ThinkMaths.Controllers"
+             xmlns:converters="clr-namespace:ThinkMaths.Converter" 
+             xmlns:viewModels="clr-namespace:ThinkMaths.ViewModel"
+             mc:Ignorable="d" 
+             Height="50"
+             Margin="5,5,5,10"
+             d:DesignHeight="50" d:DesignWidth="300">
+    
+    <Border Background="{StaticResource BackgroundColorWhiteBrush}"
+            CornerRadius="10"
+            Padding="5"            
+            d:DataContext="{x:Static viewModels:ResultsHistoryViewModelDesign.Instance}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <!--Answer correctness-->
+                <ColumnDefinition Width="Auto"/>
+                <!--Separator-->
+                <ColumnDefinition Width="Auto"/>
+                <!--Question And Answer-->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!--Answer correctness-->
+            <Image Grid.Column="0" 
+                   Source="{Binding Path=IsCorrect, Converter={converters:AnswerStatusToImageConverter}}"
+                   Margin="3"
+                   Width="25" />
+           
+            <!--Separator-->
+            <Rectangle Grid.Column="1" Width="2" Fill="{StaticResource BackgroundColorLightGrayBrush}"/>
+           
+            <!--Question And Provided Answer-->
+            <StackPanel Grid.Column="2" Orientation="Horizontal"  VerticalAlignment="Center" Margin="3,0,0,0">
+               
+                <TextBlock Text="Your Answer : " 
+                           FontSize="{StaticResource FontSizeSmall}" 
+                           Foreground="{StaticResource FontColorDarkBrush}"
+                           VerticalAlignment="Center"/>   
+                
+                <TextBlock VerticalAlignment="Center">                
+                         <Run  Text="{Binding Path=Number1}" 
+                              FontSize="{StaticResource FontSizeLarge}" 
+                              Foreground="{StaticResource FontColorDarkBrush}"/>
+                    
+                         <Run Text="{Binding Path=Operator,StringFormat={} {0} }" 
+                              FontSize="{StaticResource FontSizeLarge}" 
+                              Foreground="{StaticResource FontColorDarkBrush}"/>
+                    
+                         <Run Text="{Binding Path=Number2}" 
+                              FontSize="{StaticResource FontSizeLarge}" 
+                              Foreground="{StaticResource FontColorDarkBrush}"/>
+                    
+                         <Run Text=" = " FontSize="{StaticResource FontSizeLarge}"  
+                              Foreground="{StaticResource FontColorDarkBrush}"/>
+                    
+                         <Run Text="{Binding Path=YourInput}" 
+                              Foreground="{Binding Path=IsCorrect,Converter={converters:AnswerStatusToBrushConverter}}" 
+                              FontSize="{StaticResource FontSizeLarge}"/>
+                </TextBlock>
+            
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,126 @@
+﻿<Window x:Class="ThinkMaths.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ThinkMaths"
+        xmlns:converters="clr-namespace:ThinkMaths.Converter"
+        xmlns:controllers="clr-namespace:ThinkMaths.Controllers"
+        WindowStyle="None"        
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome ResizeBorderThickness="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style TargetType="{x:Type local:MainWindow}">
+            <Setter Property="Width" Value="750"/>
+            <Setter Property="Height" Value="500"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="AllowsTransparency" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Window}">
+                        <Border Padding="10">
+                            <Border CornerRadius="10" Background="{StaticResource BackgroundColorWhiteBrush}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <!--Title-->
+                                        <RowDefinition Height="Auto"/>
+                                        <!--Separator-->
+                                        <RowDefinition Height="Auto"/>
+                                        <!--Content-->
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <!--Title -->
+                                    <Grid Grid.Row="0">
+                                        <Grid.ColumnDefinitions>
+                                            <!--Icon-->
+                                            <ColumnDefinition Width="Auto"/>
+                                            <!--Header Text-->
+                                            <ColumnDefinition Width="*"/>
+                                            <!--Button Panel-->
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <!--Icon-->
+                                        <Image Grid.Column="0" Source="{StaticResource ImageLogo}" Style="{StaticResource ImageLogoStyle}"/>
+                                        <!--Header Text-->
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock >
+                                                <Run Text="T" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorRedBrush}"/>
+                                                <Run Text="H" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorGreenBrush}"/>
+                                                <Run Text="I" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorYellowBrush}"/>
+                                                <Run Text="N" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorBlueBrush}"/>
+                                                <Run Text="K" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorGreenBrush}"/>
+                                            </TextBlock>
+                                            <TextBlock Text="Maths" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource FontColorDarkBrush}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                        <!--Button Panel-->
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                            <Button x:Name="BtnMinimize" Content="-" 
+                                                    Style="{StaticResource ButtonWindowsStyle}" 
+                                                    Click="BtnMinimize_Click"/>
+                                            <Button x:Name="BtnMaximize" 
+                                                    Content="[ ]" 
+                                                    Style="{StaticResource ButtonWindowsStyle}" 
+                                                    IsEnabled="False" 
+                                                    Click="BtnMaximize_Click"/>
+                                            <Button x:Name="BtnClose" 
+                                                    Content="x" 
+                                                    Style="{StaticResource ButtonWindowsCloseStyle}" 
+                                                    Click="BtnClose_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <!--Separator-->
+                                    <Border Grid.Row="1" Height="3" HorizontalAlignment="Stretch">
+                                        <Border.Background>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="#FFBAE7F1" Offset="0.348"/>
+                                                <GradientStop Color="#FF5BB5CF" Offset="0.981"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <!--Content-->
+                                    <Border Grid.Row="2" Padding="2">
+                                        <Grid>
+                                            <ContentPresenter Content="{TemplateBinding Content}"/>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                                <Border.Effect>
+                                    <DropShadowEffect ShadowDepth="5"/>
+                                </Border.Effect>
+                            </Border>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!--Window Content-->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!--Operator Options and Input List-->
+            <ColumnDefinition Width="260"/>
+            <!--Main Body-->
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <!--Operator Options and Input List-->
+        <Grid Grid.Column="0">
+            <controllers:SettingsPanel>
+                <controllers:ResultsHistoryListControl DataContext="{Binding Path=PageViewModel.ResultsHistoryListViewModel}"
+                                                       Background="{StaticResource BackgroundColorOrangeBrush}"/>
+            </controllers:SettingsPanel>
+        </Grid>
+        <!--Main Body-->
+        <Grid Grid.Column="1">
+            <Frame  NavigationUIVisibility="Hidden" 
+                    Content="{Binding Path=SelectedOperator,Converter={converters:OperationToPageConverter}}"
+                    LoadCompleted="Frame_LoadCompleted"/>
+        </Grid>
+    </Grid>
+</Window>

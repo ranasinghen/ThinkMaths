@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:ThinkMaths.Styles">
+    
+
+    <BitmapImage x:Key="ImageLogo" UriSource="..\Resources\Images\ThinkMathsLogo.jpg"/>
+    <BitmapImage x:Key="ImageRightAnswer" UriSource="..\Resources\Images\RightAnswer.jpg"/>
+    <BitmapImage x:Key="ImageWrongAnswer" UriSource="..\Resources\Images\WrongAnswer.jpg"/>
+    <BitmapImage x:Key="ImageBackground" UriSource="..\Resources\Images\Background.jpg"/>
+    
+    <BitmapImage x:Key="ImageAdd" UriSource="..\Resources\Images\Add.jpg"/>
+    <BitmapImage x:Key="ImageSubtract" UriSource="..\Resources\Images\Substract.jpg"/>
+    <BitmapImage x:Key="ImageMultiply" UriSource="..\Resources\Images\MultiPly.jpg"/>
+    <BitmapImage x:Key="ImageDivide" UriSource="..\Resources\Images\Devide.jpg"/>
+        
+
+    <Style TargetType="{x:Type Image}" x:Key="ImageLogoStyle">
+        <Setter Property="Width" Value="30"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+
+
+</ResourceDictionary>

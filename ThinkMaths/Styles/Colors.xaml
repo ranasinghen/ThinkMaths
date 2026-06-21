@@ -1,0 +1,51 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:ThinkMaths.Styles">
+    
+    <!--#region  Font Colors-->
+    
+    <Color x:Key="FontColorWhite">#FFFFFF</Color>
+    <SolidColorBrush x:Key="FontColorWhiteBrush" Color="{StaticResource FontColorWhite}"/>
+
+    <Color x:Key="FontColorRed">#FF0000</Color>
+    <SolidColorBrush x:Key="FontColorRedBrush" Color="{StaticResource FontColorRed}"/>
+
+    <Color x:Key="FontColorGreen">#006600</Color>
+    <SolidColorBrush x:Key="FontColorGreenBrush" Color="{StaticResource FontColorGreen}"/>
+
+    <Color x:Key="FontColorYellow">#FFFF00</Color>
+    <SolidColorBrush x:Key="FontColorYellowBrush" Color="{StaticResource FontColorYellow}"/>
+
+    <Color x:Key="FontColorDark">#404040</Color>
+    <SolidColorBrush x:Key="FontColorDarkBrush" Color="{StaticResource FontColorDark}"/>
+
+    <Color x:Key="FontColorBlue">#0000CC</Color>
+    <SolidColorBrush x:Key="FontColorBlueBrush" Color="{StaticResource FontColorBlue}"/>
+    
+    <!--#region -->
+
+    <!--#region  Background Colors-->
+
+    <Color x:Key="BackgroundColorWhite">#FFFFFF</Color>
+    <SolidColorBrush x:Key="BackgroundColorWhiteBrush" Color="{StaticResource BackgroundColorWhite}"/>
+
+    <Color x:Key="BackgroundColorRed">#FF0000</Color>
+    <SolidColorBrush x:Key="BackgroundColorRedBrush" Color="{StaticResource BackgroundColorRed}"/>
+
+    <SolidColorBrush x:Key="BackgroundColorLightGrayBrush" Color="LightGray"/>
+    <SolidColorBrush x:Key="BackgroundColorLightBlueBrush" Color="LightBlue"/>
+
+    <Color x:Key="BackgroundColorBlue">#0000CC</Color>
+    <SolidColorBrush x:Key="BackgroundColorBlueBrush" Color="{StaticResource BackgroundColorBlue}"/>
+
+    <Color x:Key="BackgroundColorOrange">#ffa500</Color>
+    <SolidColorBrush x:Key="BackgroundColorOrangeBrush" Color="{StaticResource BackgroundColorOrange}"/>
+
+    <Color x:Key="BackgroundColorBlack">#000000</Color>
+    <SolidColorBrush x:Key="BackgroundColorBlackBrush" Color="{StaticResource BackgroundColorBlack}"/>
+
+    <Color x:Key="BackgroundColorYellow">#FFFF00</Color>
+    <SolidColorBrush x:Key="BackgroundColorYellowBrush" Color="{StaticResource BackgroundColorYellow}"/>
+
+    <!--#region -->
+</ResourceDictionary>

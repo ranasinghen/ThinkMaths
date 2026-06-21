@@ -1,0 +1,40 @@
+﻿<Page x:Class="ThinkMaths.Pages.StartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ThinkMaths.Pages"
+      mc:Ignorable="d"
+      ShowsNavigationUI="False"
+      d:DesignHeight="300" d:DesignWidth="300"
+      Title="StartPage">
+    <!--Start Page-->
+    <Grid Background="{StaticResource BackgroundColorYellowBrush}">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Auto">
+            
+            <Border CornerRadius="10" Margin="50"
+                    Padding="20" Background="{StaticResource BackgroundColorWhiteBrush}">
+                
+                <StackPanel VerticalAlignment="Center" TextBlock.TextAlignment="Center">
+                    <TextBlock Text="Welcome To" FontSize="{StaticResource FontSizeAverage}"/>
+                    
+                    <TextBlock >
+                        <Run Text="T" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorRedBrush}"/>
+                        <Run Text="H" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorGreenBrush}"/>
+                        <Run Text="I" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorYellowBrush}"/>
+                        <Run Text="N" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorBlueBrush}"/>
+                        <Run Text="K" FontSize="{StaticResource FontSizeLarge}" Foreground="{StaticResource FontColorGreenBrush}"/>
+                    </TextBlock>
+                   
+                    <TextBlock Text="Maths" FontSize="{StaticResource FontSizeSmall}"
+                               Foreground="{StaticResource FontColorDarkBrush}"/>
+
+                    <TextBlock Text="Select Any Operation To Start"  
+                               FontSize="{StaticResource FontSizeAverage}"
+                               Margin="0,20"/>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Page>
