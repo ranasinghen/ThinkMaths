@@ -24,7 +24,7 @@ namespace ThinkMaths
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             //Change the FrameRate from default value(60) to 20.
-            Timeline.DesiredFrameRateProperty.OverrideMetadata(typeof(Timeline), new PropertyMetadata(20));
+            Timeline.DesiredFrameRateProperty.OverrideMetadata(typeof(Timeline), new PropertyMetadata(30));
         }
     }
 }
